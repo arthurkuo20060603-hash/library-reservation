@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>討論室列表</h2>
+<div class="row">
+  {% for r in rooms %}
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">{{ r['name'] }}</h5>
+        <p class="card-text">容量：{{ r['capacity'] }} 人</p>
+        <p class="card-text">設備：{{ r['equipment'] or '無' }}</p>
+        <a href="{{ url_for('room_detail', room_id=r['id']) }}" class="btn btn-primary">查看/預約</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

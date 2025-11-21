@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>管理討論室</h2>
+<a class="btn btn-primary mb-3" href="{{ url_for('admin_create_room') }}">新增討論室</a>
+<table class="table">
+  <thead><tr><th>名稱</th><th>容量</th><th>設備</th><th>操作</th></tr></thead>
+  <tbody>
+  {% for r in rooms %}
+    <tr>
+      <td>{{ r['name'] }}</td>
+      <td>{{ r['capacity'] }}</td>
+      <td>{{ r['equipment'] }}</td>
+      <td>
+        <a class="btn btn-sm btn-secondary" href="{{ url_for('admin_edit_room', room_id=r['id']) }}">編輯</a>
+        <form method="post" action="{{ url_for('admin_delete_room', room_id=r['id']) }}" style="display:inline">
+          <button class="btn btn-sm btn-danger" type="submit">刪除</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

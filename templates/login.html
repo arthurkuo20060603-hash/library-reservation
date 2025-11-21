@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>登入</h2>
+<form method="post">
+  {{ form.hidden_tag() }}
+  <div class="mb-3">
+    {{ form.username.label }} {{ form.username(class="form-control") }}
+  </div>
+  <div class="mb-3">
+    {{ form.password.label }} {{ form.password(class="form-control") }}
+  </div>
+  <button class="btn btn-primary" type="submit">登入</button>
+</form>
+{% endblock %}

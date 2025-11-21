@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>我的預約</h2>
+<table class="table">
+  <thead><tr><th>房間</th><th>開始</th><th>結束</th><th>狀態</th><th>操作</th></tr></thead>
+  <tbody>
+  {% for r in reservations %}
+    <tr>
+      <td>{{ r['room_name'] }}</td>
+      <td>{{ r['start_time'] }}</td>
+      <td>{{ r['end_time'] }}</td>
+      <td>{{ r['status'] }}</td>
+      <td>
+        {% if r['status'] != 'cancelled' %}
+        <form method="post" action="{{ url_for('cancel_reservation', res_id=r['id']) }}" style="display:inline">
+          <button class="btn btn-sm btn-danger" type="submit">取消</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

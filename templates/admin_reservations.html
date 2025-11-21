@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>審核預約</h2>
+<table class="table">
+  <thead><tr><th>房間</th><th>申請者</th><th>開始</th><th>結束</th><th>狀態</th><th>操作</th></tr></thead>
+  <tbody>
+  {% for r in reservations %}
+    <tr>
+      <td>{{ r['room_name'] }}</td>
+      <td>{{ r['username'] }}</td>
+      <td>{{ r['start_time'] }}</td>
+      <td>{{ r['end_time'] }}</td>
+      <td>{{ r['status'] }}</td>
+      <td>
+        {% if r['status'] == 'pending' %}
+        <form method="post" action="{{ url_for('admin_reservation_action', res_id=r['id']) }}" style="display:inline">
+          <button class="btn btn-sm btn-success" name="action" value="approve" type="submit">核准</button>
+        </form>
+        <form method="post" action="{{ url_for('admin_reservation_action', res_id=r['id']) }}" style="display:inline">
+          <button class="btn btn-sm btn-danger" name="action" value="reject" type="submit">拒絕</button>
+        </form>
+        {% else %}
+        <span class="text-muted">無</span>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

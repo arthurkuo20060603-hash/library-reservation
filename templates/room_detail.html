@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ room['name'] }}</h2>
+<p>容量：{{ room['capacity'] }} 人</p>
+<p>設備：{{ room['equipment'] or '無' }}</p>
+
+<hr>
+<h4>現有預約</h4>
+{% if reservations %}
+  <table class="table">
+    <thead><tr><th>開始</th><th>結束</th><th>狀態</th><th>申請者</th></tr></thead>
+    <tbody>
+    {% for res in reservations %}
+      <tr>
+        <td>{{ res['start_time'] }}</td>
+        <td>{{ res['end_time'] }}</td>
+        <td>{{ res['status'] }}</td>
+        <td>{{ res['username'] }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>目前沒有預約。</p>
+{% endif %}
+
+<hr>
+<h4>我要預約</h4>
+<form method="post">
+  {{ form.hidden_tag() }}
+  <div class="mb-3">
+    {{ form.start_time.label }} {{ form.start_time(class="form-control", placeholder="YYYY-MM-DD HH:MM") }}
+  </div>
+  <div class="mb-3">
+    {{ form.end_time.label }} {{ form.end_time(class="form-control", placeholder="YYYY-MM-DD HH:MM") }}
+  </div>
+  <div class="mb-3">
+    {{ form.purpose.label }} {{ form.purpose(class="form-control") }}
+  </div>
+  <button class="btn btn-success" type="submit">送出預約</button>
+</form>
+{% endblock %}

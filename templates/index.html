@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}首頁 - 討論室預約系統{% endblock %}
+{% block content %}
+<div class="jumbotron">
+  <h1 class="display-6">歡迎使用圖書館討論室預約系統</h1>
+  <p class="lead">請登入後使用預約功能。</p>
+  {% if not current_user.is_authenticated %}
+    <a class="btn btn-primary" href="{{ url_for('login') }}">登入</a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('register') }}">註冊</a>
+  {% else %}
+    <a class="btn btn-primary" href="{{ url_for('rooms') }}">查看討論室</a>
+  {% endif %}
+</div>
+{% endblock %}
